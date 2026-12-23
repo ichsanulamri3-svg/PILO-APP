@@ -1,0 +1,20 @@
+# Setiap kali nomor di rilis/VERSI berubah, isi folder rilis jadi unduhan di halaman Releases.
+name: Rilis
+on:
+  push:
+    branches: [main]
+    paths: [rilis/VERSI]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rilis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          versi="v$(tr -d '[:space:]' < rilis/VERSI)"
+          if gh release view "$versi" > /dev/null 2>&1; then echo "$versi sudah ada"; exit 0; fi
+          gh release create "$versi" rilis/Pilo-Setup.exe rilis/Pilo-Portable.zip --title "Pilo ${versi#v}" --notes-file rilis/CATATAN.md --target "$GITHUB_SHA"
