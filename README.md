@@ -17,7 +17,8 @@ Tanpa pemasang: [Pilo-Portable.zip](../../releases/latest/download/Pilo-Portable
 
 Selain itu:
 
-- Kontrol musik dari Spotify, browser, dan pemutar lain, dengan lirik berjalan untuk aplikasi Spotify
+- Kontrol musik dari Spotify, browser, dan pemutar lain, dengan lirik berjalan untuk Spotify di aplikasi, Chrome, dan Edge
+- Atur kecerahan layar laptop dan monitor luar yang mendukung DDC/CI
 - Tampilan volume, kecerahan layar, baterai, dan perangkat audio
 - Tanda saat kamera atau mikrofon sedang dipakai
 - Bentuk pil atau notch, bahan hitam atau glass, empat ukuran, tiga posisi
@@ -26,7 +27,7 @@ Selain itu:
 
 <img src="gambar/garis.png" alt="Garis tipis di atas deretan tab browser">
 
-Kalau ada jendela di belakangnya, Pilo mengecil jadi garis tipis yang tembus klik. Diamkan kursor di garis itu untuk memunculkannya lagi.
+Kalau ada browser di belakangnya, Pilo mengecil jadi garis tipis yang tembus klik. Diamkan kursor di garis itu untuk memunculkannya lagi. Di atas aplikasi lain, Pilo tetap jadi pil.
 
 ## Pasang
 
@@ -47,6 +48,7 @@ Di PC dengan **Smart App Control** aktif, Windows memblokir Pilo sepenuhnya dan 
 | --- | --- |
 | Klik pil | Membuka Pilo |
 | Gulir di atas pil | Mengatur volume |
+| `Shift` + gulir di atas pil | Mengatur kecerahan layar |
 | Diamkan kursor saat musik diputar | Melihat judul lagu |
 | Seret file ke pil | Menitipkan file di rak |
 | `Alt` + `Shift` + `Spasi` | Membuka pencarian |
@@ -58,7 +60,7 @@ Panduan lengkap dan solusi masalah umum ada di `BACA SAYA.txt` di dalam versi po
 
 Pilo tidak mengumpulkan data. Pengaturan disimpan di `%AppData%\Pilo`.
 
-Satu-satunya data yang dikirim adalah judul, artis, album, dan durasi lagu Spotify ke [lrclib.net](https://lrclib.net) untuk mencari lirik. Matikan di Pengaturan > Lirik Spotify. Browser hanya terbuka kalau hasil web atau "Tanya AI" dipilih.
+Satu-satunya data yang dikirim adalah judul, artis, album, dan durasi lagu ke [lrclib.net](https://lrclib.net) untuk mencari lirik. Ini berlaku untuk Spotify, dan untuk lagu di browser yang situsnya mengirim nama album. Matikan di Pengaturan > Lirik. Browser hanya terbuka kalau hasil web atau "Tanya AI" dipilih.
 
 ## Masalah dan saran
 
