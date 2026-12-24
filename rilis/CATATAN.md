@@ -12,6 +12,6 @@ Rilis publik pertama.
 SHA-256:
 
 ```
-f7a91d91ded43adc472c046aefe57475fdb8ddcd1119bbeafe10fbff288debb6  Pilo-Setup.exe
-e5b3a70bdafd24aaf2d4f602b7f8fecf73052a1c637d50183440997d92a6eae6  Pilo-Portable.zip
+aa21dfc6970d38de9881df0324b22dae7ba7482eb2261ac4320d746817d2f3ce  Pilo-Setup.exe
+731ec80d80f45b0a961dead6b8b895634724609be318e74f9f1552c8256056ce  Pilo-Portable.zip
 ```

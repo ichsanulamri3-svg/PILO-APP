@@ -27,7 +27,7 @@ Selain itu:
 
 <img src="gambar/cuaca.png" width="500" alt="Halaman cuaca untuk Kemayoran, Jakarta Pusat">
 
-Pilih kelurahan sekali, lalu prakiraannya tampil per 3 jam sampai lusa. Kalau hujan diperkirakan mulai dalam satu jam, kabarnya muncul sebentar di pil.
+Pilih kelurahan sekali, lalu prakiraannya tampil per 3 jam sampai lusa. Kalau hujan diperkirakan mulai dalam satu jam, kabarnya muncul sebentar di pil. Klik "Sumber: BMKG" untuk membuka prakiraan aslinya.
 
 ### Putar lagu Spotify dari pencarian
 
@@ -85,7 +85,7 @@ Data yang dikirim hanya ini:
 - **Cuaca.** Kode kelurahan yang dipilih ke [bmkg.go.id](https://www.bmkg.go.id), tiap satu jam. Tidak ada yang dikirim sebelum kelurahan dipilih. Matikan di Pengaturan > Cuaca.
 - **Spotify, hanya setelah disambungkan.** Teks pencarian dan perintah putar ke Spotify. Kalau "Lagu ikut di setiap pencarian" dimatikan, hanya teks yang diawali "lagu" atau "putar". Izin masuknya disimpan terkunci di komputer ini.
 
-Browser hanya terbuka kalau hasil web atau "Tanya AI" dipilih, atau saat menyambungkan Spotify.
+Browser hanya terbuka kalau hasil web atau "Tanya AI" dipilih, saat sumber cuaca diklik, atau saat menyambungkan Spotify.
 
 ## Masalah dan saran
 
