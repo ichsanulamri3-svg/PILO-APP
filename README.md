@@ -1,6 +1,6 @@
 <p align="center"><img src="gambar/utama.png" alt="Pilo di tepi atas layar, menampilkan lagu yang sedang diputar beserta liriknya"></p>
 
-Pilo adalah pil kecil di tepi atas layar Windows. Klik untuk membukanya, dan yang sering dibutuhkan ada di sana: musik, timer, jadwal sholat, titipan file, dan pencarian.
+Pilo adalah pil kecil di tepi atas layar Windows. Klik untuk membukanya, dan yang sering dibutuhkan ada di sana: musik, cuaca, timer, jadwal sholat, titipan file, dan pencarian.
 
 **[Unduh Pilo-Setup.exe](../../releases/latest/download/Pilo-Setup.exe)** untuk Windows 10 dan 11. Gratis.
 
@@ -22,6 +22,25 @@ Selain itu:
 - Tampilan volume, kecerahan layar, baterai, dan perangkat audio
 - Tanda saat kamera atau mikrofon sedang dipakai
 - Bentuk pil atau notch, bahan hitam atau glass, empat ukuran, tiga posisi
+
+### Cuaca dari BMKG
+
+<img src="gambar/cuaca.png" width="500" alt="Halaman cuaca untuk Kemayoran, Jakarta Pusat">
+
+Pilih kelurahan sekali, lalu prakiraannya tampil per 3 jam sampai lusa. Kalau hujan diperkirakan mulai dalam satu jam, kabarnya muncul sebentar di pil.
+
+### Putar lagu Spotify dari pencarian
+
+Ketik judulnya, pilih, lalu `Enter`. Awali dengan "lagu" kalau hanya mau lagu, misalnya "lagu yellow". Suaranya tetap keluar dari aplikasi Spotify.
+
+Fitur ini perlu Spotify Premium dan disambungkan sekali:
+
+1. Di Pilo, buka **Pengaturan > Cari lagu di Spotify**. Klik **Salin** di baris Redirect URI, lalu **Buka dashboard**.
+2. Masuk dengan akun Premium, klik **Create app**, isi nama dan deskripsi, tempel Redirect URI, lalu **Save**. Kalau ditanya API yang dipakai, pilih **Web API**.
+3. Salin **Client ID** ke Pilo. Client Secret tidak dipakai, jangan dibagikan ke siapa pun.
+4. Klik **Hubungkan**, lalu setujui di browser. Izinnya berlaku 6 bulan.
+
+Tanpa disambungkan, "lagu yellow" membuka hasil pencariannya di Spotify.
 
 ### Tidak menutupi tab browser
 
@@ -60,7 +79,13 @@ Panduan lengkap dan solusi masalah umum ada di `BACA SAYA.txt` di dalam versi po
 
 Pilo tidak mengumpulkan data. Pengaturan disimpan di `%AppData%\Pilo`.
 
-Satu-satunya data yang dikirim adalah judul, artis, album, dan durasi lagu ke [lrclib.net](https://lrclib.net) untuk mencari lirik. Ini berlaku untuk Spotify, dan untuk lagu di browser yang situsnya mengirim nama album. Matikan di Pengaturan > Lirik. Browser hanya terbuka kalau hasil web atau "Tanya AI" dipilih.
+Data yang dikirim hanya ini:
+
+- **Lirik.** Judul, artis, album, dan durasi lagu ke [lrclib.net](https://lrclib.net). Ini berlaku untuk Spotify, dan untuk lagu di browser yang situsnya mengirim nama album. Matikan di Pengaturan > Lirik.
+- **Cuaca.** Kode kelurahan yang dipilih ke [bmkg.go.id](https://www.bmkg.go.id), tiap satu jam. Tidak ada yang dikirim sebelum kelurahan dipilih. Matikan di Pengaturan > Cuaca.
+- **Spotify, hanya setelah disambungkan.** Teks pencarian dan perintah putar ke Spotify. Kalau "Lagu ikut di setiap pencarian" dimatikan, hanya teks yang diawali "lagu" atau "putar". Izin masuknya disimpan terkunci di komputer ini.
+
+Browser hanya terbuka kalau hasil web atau "Tanya AI" dipilih, atau saat menyambungkan Spotify.
 
 ## Masalah dan saran
 
@@ -68,4 +93,4 @@ Tulis di [Issues](../../issues). Sertakan versi Windows, versi Pilo, dan langkah
 
 ## Lisensi
 
-Pilo gratis dipakai. Kode sumbernya tidak disertakan di sini. Ikon dari Phosphor (MIT) dan huruf Inter (OFL 1.1), teks lengkapnya di [LISENSI-PIHAK-KETIGA.txt](LISENSI-PIHAK-KETIGA.txt).
+Pilo gratis dipakai. Kode sumbernya tidak disertakan di sini. Prakiraan cuaca dari BMKG. Ikon dari Phosphor (MIT), huruf Inter (OFL 1.1), dan daftar kode wilayah dari [cahyadsn/wilayah](https://github.com/cahyadsn/wilayah) (MIT), teks lengkapnya di [LISENSI-PIHAK-KETIGA.txt](LISENSI-PIHAK-KETIGA.txt).

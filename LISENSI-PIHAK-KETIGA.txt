@@ -1,7 +1,11 @@
-﻿Pilo memakai dua karya bebas dari pihak lain. Lisensi aslinya disertakan di bawah.
+﻿Pilo memakai tiga karya bebas dari pihak lain. Lisensi aslinya disertakan di bawah.
 
 1. Ikon Phosphor (https://phosphoricons.com), lisensi MIT
 2. Huruf Inter (https://rsms.me/inter), lisensi SIL Open Font License 1.1
+3. Daftar kode wilayah (https://github.com/cahyadsn/wilayah), lisensi MIT, Copyright (c) 2017-2025 Cahya DSN.
+   Teks lisensinya sama dengan lisensi MIT di bawah.
+
+Prakiraan cuaca: data BMKG (https://www.bmkg.go.id).
 
 
 ======================================================================
