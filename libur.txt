@@ -1,0 +1,58 @@
+# Tanggal merah Indonesia untuk kalender Pilo.
+# Isi baris: tanggal, "libur" atau "cuti", lalu namanya. Naikkan "versi" setiap kali isinya diubah.
+versi 2026-12-26
+
+sumber 2026 https://www.setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2026
+2026-01-01 libur Tahun Baru 2026
+2026-01-16 libur Isra Mikraj
+2026-02-16 cuti Imlek 2577
+2026-02-17 libur Tahun Baru Imlek 2577
+2026-03-18 cuti Nyepi
+2026-03-19 libur Hari Suci Nyepi
+2026-03-20 cuti Idulfitri 1447 H
+2026-03-21 libur Idulfitri 1447 H
+2026-03-22 libur Idulfitri 1447 H
+2026-03-23 cuti Idulfitri 1447 H
+2026-03-24 cuti Idulfitri 1447 H
+2026-04-03 libur Wafat Yesus Kristus
+2026-04-05 libur Paskah
+2026-05-01 libur Hari Buruh
+2026-05-14 libur Kenaikan Yesus Kristus
+2026-05-15 cuti Kenaikan Yesus Kristus
+2026-05-27 libur Iduladha 1447 H
+2026-05-28 cuti Iduladha 1447 H
+2026-05-31 libur Waisak 2570
+2026-06-01 libur Hari Lahir Pancasila
+2026-06-16 libur Tahun Baru Islam 1448 H
+2026-08-17 libur Hari Kemerdekaan
+2026-08-25 libur Maulid Nabi Muhammad
+2026-12-24 cuti Natal
+2026-12-25 libur Natal
+
+sumber 2027 https://www.setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027
+2027-01-01 libur Tahun Baru 2027
+2027-01-05 libur Isra Mikraj 1448 H
+2027-02-05 cuti Imlek 2578
+2027-02-06 libur Tahun Baru Imlek 2578
+2027-03-08 libur Hari Suci Nyepi
+2027-03-09 cuti Idulfitri 1448 H
+2027-03-10 libur Idulfitri 1448 H
+2027-03-11 libur Idulfitri 1448 H
+2027-03-12 cuti Idulfitri 1448 H
+2027-03-15 cuti Idulfitri 1448 H
+2027-03-25 cuti Wafat Yesus Kristus
+2027-03-26 libur Wafat Yesus Kristus
+2027-03-28 libur Paskah
+2027-05-01 libur Hari Buruh
+2027-05-06 libur Kenaikan Yesus Kristus
+2027-05-17 libur Iduladha 1448 H
+2027-05-18 cuti Iduladha 1448 H
+2027-05-19 cuti Waisak 2571
+2027-05-20 libur Waisak 2571
+2027-06-01 libur Hari Lahir Pancasila
+2027-06-06 libur Tahun Baru Islam 1449 H
+2027-08-15 libur Maulid Nabi Muhammad
+2027-08-17 libur Hari Kemerdekaan
+2027-12-24 cuti Natal
+2027-12-25 libur Natal
+2027-12-26 libur Isra Mikraj 1449 H

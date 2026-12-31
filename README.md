@@ -1,6 +1,6 @@
 <p align="center"><img src="gambar/utama.png" alt="Pilo di tepi atas layar, menampilkan lagu yang sedang diputar beserta liriknya"></p>
 
-Pilo adalah pil kecil di tepi atas layar Windows. Klik untuk membukanya, dan yang sering dibutuhkan ada di sana: musik, cuaca, timer, jadwal sholat, titipan file, dan pencarian.
+Pilo adalah pil kecil di tepi atas layar Windows. Klik untuk membukanya, dan yang sering dibutuhkan ada di sana: musik, cuaca, kalender, timer, jadwal sholat, titipan file, dan pencarian.
 
 **[Unduh Pilo-Setup.exe](../../releases/latest/download/Pilo-Setup.exe)** untuk Windows 10 dan 11. Gratis.
 
@@ -28,6 +28,14 @@ Selain itu:
 <img src="gambar/cuaca.png" width="500" alt="Halaman cuaca untuk Kemayoran, Jakarta Pusat">
 
 Pilih kelurahan sekali, lalu prakiraannya tampil per 3 jam sampai lusa. Kalau hujan diperkirakan mulai dalam satu jam, kabarnya muncul sebentar di pil. Klik "Sumber: BMKG" untuk membuka prakiraan aslinya.
+
+### Kalender dengan tanggal merah
+
+<img src="gambar/kalender.png" width="500" alt="Halaman kalender Maret 2027 dengan libur nasional, cuti bersama, dan tanda buatan sendiri">
+
+Klik jam di Pilo untuk membukanya. Kotak merah penuh adalah libur nasional, garis merah saja adalah cuti bersama, sesuai SKB 3 Menteri untuk 2026 dan 2027.
+
+Klik satu tanggal untuk menandainya: tulis catatan, lalu pilih warna, ulangan, dan pengingat. Pengingatnya muncul di pil mulai jam 8 pagi. Belum tersambung ke Google Calendar.
 
 ### Putar lagu Spotify dari pencarian
 
@@ -77,7 +85,7 @@ Panduan lengkap dan solusi masalah umum ada di `BACA SAYA.txt` di dalam versi po
 
 ## Privasi
 
-Pilo tidak mengumpulkan data. Pengaturan disimpan di `%AppData%\Pilo`.
+Pilo tidak mengumpulkan data. Pengaturan, tanda, dan catatan kalender disimpan di `%AppData%\Pilo`.
 
 Data yang dikirim hanya ini:
 
@@ -85,7 +93,9 @@ Data yang dikirim hanya ini:
 - **Cuaca.** Kode kelurahan yang dipilih ke [bmkg.go.id](https://www.bmkg.go.id), tiap satu jam. Tidak ada yang dikirim sebelum kelurahan dipilih. Matikan di Pengaturan > Cuaca.
 - **Spotify, hanya setelah disambungkan.** Teks pencarian dan perintah putar ke Spotify. Kalau "Lagu ikut di setiap pencarian" dimatikan, hanya teks yang diawali "lagu" atau "putar". Izin masuknya disimpan terkunci di komputer ini.
 
-Browser hanya terbuka kalau hasil web atau "Tanya AI" dipilih, saat sumber cuaca diklik, atau saat menyambungkan Spotify.
+Sekali seminggu Pilo juga mengunduh [daftar tanggal merah](libur.txt) dari halaman ini. Isi kalender tidak ikut dikirim. Matikan di Pengaturan > Kalender.
+
+Browser hanya terbuka kalau hasil web atau "Tanya AI" dipilih, saat sumber cuaca atau tanggal merah diklik, atau saat menyambungkan Spotify.
 
 ## Masalah dan saran
 
