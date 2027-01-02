@@ -1,0 +1,54 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="Dasar" Color="#000000" />
+  <SolidColorBrush x:Key="Lapis" Color="#1F1F1F" />
+  <SolidColorBrush x:Key="LapisTerang" Color="#2E2E2E" />
+  <SolidColorBrush x:Key="Teks" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="TeksRedup" Color="#9A9A9A" />
+  <SolidColorBrush x:Key="Aksen" Color="#FF9F0A" />
+  <FontFamily x:Key="Huruf">Inter, Segoe UI Variable Text, Segoe UI</FontFamily>
+  <FontFamily x:Key="Ikon">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+  <Style x:Key="Tombol" TargetType="Button">
+    <Setter Property="Foreground" Value="{StaticResource Teks}" />
+    <Setter Property="Background" Value="{StaticResource Lapis}" />
+    <Setter Property="FontFamily" Value="{StaticResource Huruf}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="18" Padding="{TemplateBinding Padding}"
+                  BorderThickness="1.5" BorderBrush="Transparent">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.82" /></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.65" /></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#8AFFFFFF" /></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4" /></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="TombolIkon" TargetType="Button" BasedOn="{StaticResource Tombol}">
+    <Setter Property="FontFamily" Value="{StaticResource Ikon}" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Width" Value="36" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource TeksRedup}" />
+  </Style>
+
+  <Style x:Key="TombolUtama" TargetType="Button" BasedOn="{StaticResource Tombol}">
+    <Setter Property="Background" Value="{StaticResource Aksen}" />
+    <Setter Property="Foreground" Value="#000000" />
+  </Style>
+</ResourceDictionary>

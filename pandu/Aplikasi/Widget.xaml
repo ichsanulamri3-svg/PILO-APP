@@ -1,0 +1,65 @@
+<Window x:Class="Pandu.Widget" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Pandu" Width="508" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
+        Topmost="True" ShowInTaskbar="False" WindowStartupLocation="Manual"
+        FontFamily="{StaticResource Huruf}" Foreground="{StaticResource Teks}" FontSize="14"
+        TextOptions.TextFormattingMode="Ideal" UseLayoutRounding="True">
+  <Border x:Name="Badan" Margin="24" Background="{StaticResource Dasar}" CornerRadius="28" Padding="10">
+    <Border.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="4" Direction="270" Opacity="0.35" /></Border.Effect>
+    <StackPanel>
+
+      <!-- Sedang bekerja -->
+      <Grid x:Name="PanelKerja" Visibility="Collapsed" Margin="10,4,0,4">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+        <Ellipse x:Name="Titik" Width="9" Height="9" Fill="{StaticResource Aksen}" VerticalAlignment="Top" Margin="0,7,12,0" />
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock x:Name="TeksLangkah" TextTrimming="CharacterEllipsis" FontWeight="Medium" AutomationProperties.LiveSetting="Polite" />
+          <TextBlock x:Name="TeksSebelumnya" TextTrimming="CharacterEllipsis" FontSize="12" Foreground="{StaticResource TeksRedup}" Margin="0,3,0,0" />
+        </StackPanel>
+        <Button x:Name="TombolStop" Grid.Column="2" Style="{StaticResource Tombol}" Margin="12,0,0,0" Click="Stop_Click" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Stop" />
+            <TextBlock Text="Esc" Foreground="{StaticResource TeksRedup}" Margin="8,0,0,0" />
+          </StackPanel>
+        </Button>
+      </Grid>
+
+      <!-- Minta izin -->
+      <Border x:Name="PanelIzin" Visibility="Collapsed" Background="{StaticResource Lapis}" CornerRadius="20" Padding="16" Margin="0,8,0,0">
+        <StackPanel>
+          <TextBlock Text="Perlu izin" Foreground="{StaticResource Aksen}" FontSize="12" FontWeight="SemiBold" />
+          <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto" Margin="0,6,0,14">
+            <TextBlock x:Name="TeksIzin" TextWrapping="Wrap" LineHeight="20" />
+          </ScrollViewer>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="TombolTolak" Content="Tolak" Style="{StaticResource Tombol}" Background="{StaticResource LapisTerang}" Click="Tolak_Click" />
+            <Button x:Name="TombolIzinkan" Content="Izinkan" Style="{StaticResource TombolUtama}" Margin="8,0,0,0" Click="Izinkan_Click" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Hasil -->
+      <ScrollViewer x:Name="PanelHasil" Visibility="Collapsed" MaxHeight="260" VerticalScrollBarVisibility="Auto" Margin="10,6,10,10">
+        <TextBox x:Name="TeksHasil" TextWrapping="Wrap" IsReadOnly="True" Background="Transparent" BorderThickness="0"
+                 Foreground="{StaticResource Teks}" Padding="0" AutomationProperties.Name="Jawaban" />
+      </ScrollViewer>
+
+      <!-- Masukan -->
+      <Grid x:Name="PanelMasukan">
+        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+        <Grid Margin="10,0,8,0">
+          <TextBlock x:Name="Petunjuk" Text="Mau dikerjakan apa?" Foreground="{StaticResource TeksRedup}" VerticalAlignment="Center" Margin="2,0,0,0" IsHitTestVisible="False" />
+          <TextBox x:Name="Masukan" Background="Transparent" BorderThickness="0" Foreground="{StaticResource Teks}" CaretBrush="{StaticResource Aksen}"
+                   Padding="0,8" VerticalContentAlignment="Center" TextWrapping="Wrap" MaxHeight="140" VerticalScrollBarVisibility="Auto"
+                   SpellCheck.IsEnabled="False" PreviewKeyDown="Masukan_PreviewKeyDown" TextChanged="Masukan_TextChanged" AutomationProperties.Name="Tugas" />
+        </Grid>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
+          <Button x:Name="TombolBaru" Style="{StaticResource TombolIkon}" Content="&#xE710;" ToolTip="Percakapan baru" Visibility="Collapsed" Click="Baru_Click" AutomationProperties.Name="Percakapan baru" />
+          <Button Style="{StaticResource TombolIkon}" Content="&#xE713;" ToolTip="Pengaturan" Click="Pengaturan_Click" AutomationProperties.Name="Pengaturan" />
+          <Button Style="{StaticResource TombolIkon}" Content="&#xE720;" ToolTip="Dikte (Win+H)" Click="Dikte_Click" AutomationProperties.Name="Dikte" />
+          <Button x:Name="TombolKirim" Style="{StaticResource TombolIkon}" Content="&#xE74A;" Background="{StaticResource Aksen}" Foreground="#000000" Margin="4,0,0,0" IsEnabled="False" ToolTip="Mulai (Enter)" Click="Kirim_Click" AutomationProperties.Name="Mulai" />
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </Border>
+</Window>
