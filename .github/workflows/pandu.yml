@@ -29,11 +29,20 @@ jobs:
       - run: dotnet publish Aplikasi -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o terbit
       - name: Pastikan Pandu.exe bisa dibuka
         run: |
+          # Panelnya tidak ada di taskbar, jadi MainWindowTitle selalu kosong: cari jendelanya langsung.
+          Add-Type -Name W -Namespace U -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string k, string j); [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);'
           $p = Start-Process terbit/Pandu.exe -PassThru
-          for ($i = 0; $i -lt 40 -and $p.MainWindowTitle -ne 'Pandu'; $i++) { Start-Sleep -Milliseconds 500; $p.Refresh() }
-          $judul = $p.MainWindowTitle; $jalan = -not $p.HasExited -and $p.Responding
-          if ($jalan) { Stop-Process $p }
-          if ($judul -ne 'Pandu' -or -not $jalan) { throw "Pandu.exe tidak terbuka (judul '$judul')" }
+          $ada = $false
+          for ($i = 0; $i -lt 40 -and -not $ada -and -not $p.HasExited; $i++) {
+            Start-Sleep -Milliseconds 500
+            $ada = [U.W]::IsWindowVisible([U.W]::FindWindowW([NullString]::Value, 'Pandu'))
+          }
+          Start-Sleep 2
+          if ($p.HasExited -or -not $ada) {
+            Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime' } -MaxEvents 3 -ErrorAction SilentlyContinue | Format-List Message
+            throw "Pandu.exe tidak terbuka (keluar: $($p.HasExited), jendela: $ada)"
+          }
+          Stop-Process $p
           "Pandu.exe terbuka"
       - uses: actions/upload-artifact@v4
         with:
