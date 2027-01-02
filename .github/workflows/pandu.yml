@@ -27,6 +27,14 @@ jobs:
           name: hasil-uji
           path: pandu/hasil
       - run: dotnet publish Aplikasi -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o terbit
+      - name: Pastikan Pandu.exe bisa dibuka
+        run: |
+          $p = Start-Process terbit/Pandu.exe -PassThru
+          for ($i = 0; $i -lt 40 -and $p.MainWindowTitle -ne 'Pandu'; $i++) { Start-Sleep -Milliseconds 500; $p.Refresh() }
+          $judul = $p.MainWindowTitle; $jalan = -not $p.HasExited -and $p.Responding
+          if ($jalan) { Stop-Process $p }
+          if ($judul -ne 'Pandu' -or -not $jalan) { throw "Pandu.exe tidak terbuka (judul '$judul')" }
+          "Pandu.exe terbuka"
       - uses: actions/upload-artifact@v4
         with:
           name: Pandu
