@@ -201,7 +201,7 @@ public sealed class Agen(IAnthropicClient klien, OpsiAgen opsi, IPengawas pengaw
                 {
                     if (p.ToolsetName is null && p.Name == AlatIzin)
                     {
-                        bool boleh = await pengawas.MintaIzin(Teks(p, "summary"), batal);
+                        bool boleh = await Tanya(Teks(p, "summary"), layar, batal);
                         string tombol = Teks(p, "button").Trim();
                         _tombolDiizinkan = boleh && tombol.Length > 0 ? tombol : null;
                         Jawab(p, boleh ? "Approved by the user." : "Declined by the user.");
@@ -247,7 +247,7 @@ public sealed class Agen(IAnthropicClient klien, OpsiAgen opsi, IPengawas pengaw
         var penyerta = p.Name is "key" or "type" or "hold_key" ? [] : Tombol.Urai(Teks(p, "text"));
 
         bool mengubah = p.Name is not ("screenshot" or "zoom" or "cursor_position" or "wait" or "mouse_move" or "scroll" or "left_mouse_up");
-        if (opsi.TanyaTiapAksi && mengubah && !await pengawas.MintaIzin(Keterangan(p), batal))
+        if (opsi.TanyaTiapAksi && mengubah && !await Tanya(Keterangan(p), layar, batal))
             throw new AksiGagal("The user declined this action.");
 
         switch (p.Name)
@@ -272,7 +272,7 @@ public sealed class Agen(IAnthropicClient klien, OpsiAgen opsi, IPengawas pengaw
             case "left_click" or "right_click" or "middle_click" or "double_click" or "triple_click":
                 if (di is { } tujuan) layar.Gerak(tujuan);
                 if (p.Name is not ("right_click" or "middle_click"))
-                    await Jaga(layar.ElemenDi(di ?? layar.PosisiKursor()), batal);
+                    await Jaga(layar.ElemenDi(di ?? layar.PosisiKursor()), layar, batal);
                 layar.Klik(
                     p.Name switch { "right_click" => TombolMouse.Kanan, "middle_click" => TombolMouse.Tengah, _ => TombolMouse.Kiri },
                     p.Name switch { "double_click" => 2, "triple_click" => 3, _ => 1 },
@@ -280,7 +280,7 @@ public sealed class Agen(IAnthropicClient klien, OpsiAgen opsi, IPengawas pengaw
                 return "OK";
 
             case "left_mouse_down":
-                await Jaga(layar.ElemenDi(layar.PosisiKursor()), batal);
+                await Jaga(layar.ElemenDi(layar.PosisiKursor()), layar, batal);
                 layar.TombolKiri(true);
                 return "OK";
 
@@ -343,13 +343,22 @@ public sealed class Agen(IAnthropicClient klien, OpsiAgen opsi, IPengawas pengaw
     {
         if (Risiko.TombolBerisiko(tombol))
         {
-            if (!await pengawas.MintaIzin("Claude mau menghapus permanen (Shift+Delete) yang sedang dipilih.", batal))
+            if (!await Tanya("Claude mau menghapus permanen (Shift+Delete) yang sedang dipilih.", layar, batal))
                 throw new AksiGagal("The user declined this action.");
         }
-        else if (Risiko.MenekanFokus(tombol)) await Jaga(layar.ElemenFokus(), batal);
+        else if (Risiko.MenekanFokus(tombol)) await Jaga(layar.ElemenFokus(), layar, batal);
     }
 
-    async Task Jaga(Elemen? elemen, CancellationToken batal)
+    /// <summary>Pengguna menjawab dengan mouse yang sama, jadi kursornya dikembalikan sebelum Claude lanjut.</summary>
+    async Task<bool> Tanya(string ringkasan, IDesktop layar, CancellationToken batal)
+    {
+        Titik kursor = layar.PosisiKursor();
+        bool boleh = await pengawas.MintaIzin(ringkasan, batal);
+        if (boleh) layar.Gerak(kursor);
+        return boleh;
+    }
+
+    async Task Jaga(Elemen? elemen, IDesktop layar, CancellationToken batal)
     {
         if (elemen is null || !Risiko.Berisiko(elemen.Nama)) return;
         // Izin yang baru diberikan berlaku sekali, untuk tombol yang disebut persis.
@@ -358,7 +367,7 @@ public sealed class Agen(IAnthropicClient klien, OpsiAgen opsi, IPengawas pengaw
             _tombolDiizinkan = null;
             return;
         }
-        if (!await pengawas.MintaIzin($"Claude mau menekan \"{elemen.Nama.Trim()}\".", batal))
+        if (!await Tanya($"Claude mau menekan \"{elemen.Nama.Trim()}\".", layar, batal))
             throw new AksiGagal("The user declined this action.");
     }
 

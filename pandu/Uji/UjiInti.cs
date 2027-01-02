@@ -80,7 +80,8 @@ public class UjiInti
         var p = new PengawasPalsu(boleh);
         await Jalan(c, l, p);
         Assert.Single(p.Ditanya);
-        Assert.Equal(boleh, l.Catatan.Any(x => x.StartsWith("klik")));
+        // Kursor dikembalikan dulu, karena pengguna baru saja memakainya untuk menjawab.
+        Assert.Equal(boleh ? ["gerak 1,1", "gerak 7,8", "klik Kiri x1 []"] : new[] { "gerak 1,1" }, l.Catatan);
     }
 
     [Fact]
