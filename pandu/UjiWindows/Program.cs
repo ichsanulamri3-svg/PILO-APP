@@ -119,7 +119,10 @@ static class Program
         string jawab = ((TextBox)widget.FindName("TeksHasil")).Text;
         Cek("jawaban tampil", jawab.StartsWith("Formulirnya"), jawab);
         await Task.Delay(200);
-        Foto(widget, "4-hasil");
+        var hasil = (FrameworkElement)widget.FindName("TeksHasil");
+        double atas = hasil.TransformToAncestor(widget).Transform(new(0, 0)).Y;
+        Cek("jawaban tidak terpotong", atas >= 34 && widget.ActualHeight >= atas + hasil.ActualHeight + 60, $"atas {atas}, tinggi {widget.ActualHeight}");
+        await FotoLayar(widget, "4-hasil");
 
         byte[] gambar = Convert.FromBase64String((string)claude.Permintaan[1]["messages"]!.AsArray()[^1]!["content"]!.AsArray()[^1]!["content"]!.AsArray()[^1]!["source"]!["data"]!);
         File.WriteAllBytes(Path.Combine(_folder, "5-yang-dilihat-claude.jpg"), gambar);
@@ -152,6 +155,20 @@ static class Program
         widget.Close();
         widget2.Close();
         target.Close();
+    }
+
+    /// <summary>Foto dari layar sungguhan, jadi panelnya dibuat bisa tertangkap dulu.</summary>
+    static async Task FotoLayar(Window jendela, string nama)
+    {
+        nint h = new WindowInteropHelper(jendela).Handle;
+        Native.SembunyikanDariTangkapan(h, false);
+        await Task.Delay(300);
+        var p = jendela.PointToScreen(new(0, 0));
+        double dpi = VisualTreeHelper.GetDpi(jendela).DpiScaleX;
+        using var bmp = new System.Drawing.Bitmap((int)(jendela.ActualWidth * dpi), (int)(jendela.ActualHeight * dpi));
+        using (var g = System.Drawing.Graphics.FromImage(bmp)) g.CopyFromScreen((int)p.X, (int)p.Y, 0, 0, bmp.Size);
+        bmp.Save(Path.Combine(_folder, nama + ".png"));
+        Native.SembunyikanDariTangkapan(h);
     }
 
     static void Foto(Window jendela, string nama)

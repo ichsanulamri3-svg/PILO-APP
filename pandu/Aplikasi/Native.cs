@@ -51,7 +51,7 @@ static unsafe class Native
     [DllImport("user32.dll")] static extern nint CallNextHookEx(nint h, int kode, nint w, nint l);
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern nint GetModuleHandleW(string? nama);
 
-    public static bool SembunyikanDariTangkapan(nint h) => SetWindowDisplayAffinity(h, WDA_EXCLUDEFROMCAPTURE);
+    public static bool SembunyikanDariTangkapan(nint h, bool ya = true) => SetWindowDisplayAffinity(h, ya ? WDA_EXCLUDEFROMCAPTURE : 0);
 
     public static void Gaya(nint h, nint bit, bool nyala)
     {
